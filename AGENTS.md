@@ -27,3 +27,29 @@
 3.git提交前规范
 - 提交前在项目根目录运行 `cargo fmt`
 - 仅格式化改动使用 `style` 前缀单独提交
+
+## Agent skills
+
+### Issue tracker
+
+议题与规格说明都放在 GitHub 议题里，仓库是 `ExLei/QcClip`（本仓库 origin，Issues 已开启）；`gh` 默认解析到上游，所以每条命令显式带 `-R ExLei/QcClip`。See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+分诊用五个规范标签：`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`，已在 `ExLei/QcClip` 建好。See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+单上下文布局：仓库根目录一份 `GLOSSARY.md` 加 `docs/adr/`。See `docs/agents/domain.md`.
+
+### UI 输入测试
+
+拖拽、点击、落点这类视图行为改动用 `gpui::test` + `simulate_mouse_*` 验证，一次算通过要断言内存顺序、拖拽状态和数据库三层。See `docs/agents/ui-input-tests.md`.
+
+### 诊断取证
+
+复现不了的问题先取日志：`%LOCALAPPDATA%\QcClip\QcClipData\log\` 下的 `qcclip-<日期>.log`，需要轨迹时用 `RUST_LOG=QcClip=debug` 启动。See `docs/agents/diagnostics.md`.
+
+### GPUI 拖拽与命中框
+
+动拖拽或落点判定之前先读：命中框 hover 会被前方 `occlude` 截断、任意窗口的 `MouseUp` 会清掉全局拖拽、渲染借用期内 `Entity::update` 必然失败。See `docs/gpui-drag-and-drop.md`.
